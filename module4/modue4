@@ -1,0 +1,201 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "893c71a6-19b2-4e67-8aff-f89322b5632a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "    rownames  volume  area  weight cover\n",
+      "0          1     885   382     800    hb\n",
+      "1          2    1016   468     950    hb\n",
+      "2          3    1125   387    1050    hb\n",
+      "3          4     239   371     350    hb\n",
+      "4          5     701   371     750    hb\n",
+      "5          6     641   367     600    hb\n",
+      "6          7    1228   396    1075    hb\n",
+      "7          8     412     0     250    pb\n",
+      "8          9     953     0     700    pb\n",
+      "9         10     929     0     650    pb\n",
+      "10        11    1492     0     975    pb\n",
+      "11        12     419     0     350    pb\n",
+      "12        13    1010     0     950    pb\n",
+      "13        14     595     0     425    pb\n",
+      "14        15    1034     0     725    pb\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "books = pd.read_csv(\"allbacks.csv\")\n",
+    "print(books)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "d14f505e-a6be-4d26-814c-058df8af2116",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Median cover: pb\n"
+     ]
+    }
+   ],
+   "source": [
+    "covers = sorted(books[\"cover\"])\n",
+    "median_cover = covers[len(covers) // 2]\n",
+    "\n",
+    "print(\"Median cover:\", median_cover)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "1f14ceed-f0f4-448f-95ea-2301132d79e6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Mean weight: 706.67\n"
+     ]
+    }
+   ],
+   "source": [
+    "mean_weight = books[\"weight\"].mean()\n",
+    "\n",
+    "print(\"Mean weight:\", round(mean_weight, 2))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "6adf9dbb-beec-47ac-9a00-8de66095c69f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "cover\n",
+      "hb    796.428571\n",
+      "pb    628.125000\n",
+      "Name: weight, dtype: float64\n"
+     ]
+    }
+   ],
+   "source": [
+    "group_means = books.groupby(\"cover\")[\"weight\"].mean()\n",
+    "\n",
+    "print(group_means)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "be3b55c6-43eb-40f6-b563-e845113aea86",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Difference: 168.3 grams\n"
+     ]
+    }
+   ],
+   "source": [
+    "difference = group_means[\"hb\"] - group_means[\"pb\"]\n",
+    "\n",
+    "print(\"Difference:\", round(difference, 2), \"grams\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "c234aa01-7f98-43d9-ac1a-d8681d6c36bb",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Volume variance: 115518.35\n"
+     ]
+    }
+   ],
+   "source": [
+    "volume_variance = books[\"volume\"].var()\n",
+    "\n",
+    "print(\"Volume variance:\", round(volume_variance, 2))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1f372fea-bb25-4858-b3f0-3fc7507caf6c",
+   "metadata": {},
+   "source": [
+    "1. Median Cover Type: Paperback (Pb)\n",
+    "Interpretation: Paperback is the middle cover type when all 15 books are arranged in order.\n",
+    "\n",
+    "2. Mean Book Weight: 706.67 grams\n",
+    "Interpretation: The average weight of a book in the library is about 706.67 grams.\n",
+    "\n",
+    "3. Mean Weight by Cover:\n",
+    "Hardback: 796.43 grams\n",
+    "Paperback: 628.13 grams\n",
+    "Difference: 168.30 grams\n",
+    "\n",
+    "Interpretation: Hardback books are heavier than paperback books by an average of 168.30 grams. This suggests that paperback books might be better for the library because they are lighter and easier to carry.\n",
+    "\n",
+    "4. Calculation Check:\n",
+    "Total weight = 10,600 grams\n",
+    "Number of books = 15\n",
+    "\n",
+    "Mean = Total weight / Number of books\n",
+    "Mean = 10,600 / 15\n",
+    "Mean = 706.67 grams\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "91d24ef6-58f5-46ed-b6a1-fcfd217e0636",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.16"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
